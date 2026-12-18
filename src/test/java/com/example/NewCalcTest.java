@@ -1,8 +1,8 @@
 
 package com.example;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public class NewCalcTest {
 
@@ -10,27 +10,27 @@ public class NewCalcTest {
 
     @Test
     public void testAddition() {
-        assertEquals(15, c.add(10, 5));
+        Assert.assertEquals(c.add(10, 5), 15);
     }
 
     @Test
     public void testSubtraction() {
-        assertEquals(5, c.subtract(10, 5));
+        Assert.assertEquals(c.subtract(10, 5), 5);
     }
 
     @Test
     public void testMultiplication() {
-        assertEquals(50, c.multiply(10, 5));
+        Assert.assertEquals(c.multiply(10, 5), 50);
     }
 
     @Test
     public void testDivision() {
-        assertEquals(2.0, c.divide(10, 5));
+        Assert.assertEquals(c.divide(10, 5), 2.0);
     }
 
     @Test
     public void testDivisionByZero() {
-        assertThrows(ArithmeticException.class,
-            () -> c.divide(10, 0));
+        Assert.expectThrows(ArithmeticException.class,
+                () -> c.divide(10, 0));
     }
 }
